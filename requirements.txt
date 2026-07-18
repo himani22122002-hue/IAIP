@@ -1,0 +1,6 @@
+Flask==3.0.0
+chatterbot==1.2.14
+chatterbot-corpus==1.2.0
+spacy==3.7.2
+nltk==3.8.1
+PyYAML==6.0.1
