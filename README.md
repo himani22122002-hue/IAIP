@@ -1,4 +1,4 @@
-# AI Chatbot for Intern Alpha
+# NovaBot
 
 An improved AI Chatbot project built with Flask and ChatterBot.
 
