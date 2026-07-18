@@ -1,18 +1,23 @@
 document.getElementById('send-btn').addEventListener('click', sendMessage);
-document.getElementById('user-input').addEventListener('keypress', function (e) {
+const userInput = document.getElementById('user-input');
+
+userInput.addEventListener('keypress', function (e) {
     if (e.key === 'Enter') sendMessage();
 });
 
 function sendMessage() {
-    const input = document.getElementById('user-input');
-    const message = input.value.trim();
-    if (!message) return;
+    const message = userInput.value.trim();
+    if (!message) return; // Prevent empty messages
 
     addMessage(message, 'user-message');
-    input.value = '';
+    userInput.value = '';
+    
+    // Disable send button
+    const sendBtn = document.getElementById('send-btn');
+    sendBtn.disabled = true;
 
-    // Show loading indicator
-    const loadingId = addMessage('...', 'bot-message');
+    // Show typing indicator
+    const typingId = addMessage('Bot is typing...', 'bot-message', true);
 
     fetch('/get', {
         method: 'POST',
@@ -23,29 +28,36 @@ function sendMessage() {
     })
     .then(response => response.json())
     .then(data => {
-        // Remove loading indicator
-        document.getElementById(loadingId).remove();
+        // Remove typing indicator and add real response
+        document.getElementById(typingId).remove();
         addMessage(data.response, 'bot-message');
+        sendBtn.disabled = false;
+        userInput.focus(); // Auto focus
     })
     .catch(error => {
         console.error('Error:', error);
-        document.getElementById(loadingId).remove();
+        document.getElementById(typingId).remove();
         addMessage('Sorry, I am having trouble connecting.', 'bot-message');
+        sendBtn.disabled = false;
+        userInput.focus(); // Auto focus
     });
 }
 
-function addMessage(text, className) {
+function addMessage(text, className, isTyping = false) {
     const chatWindow = document.getElementById('chat-window');
     const msgDiv = document.createElement('div');
     msgDiv.className = `message ${className}`;
-    msgDiv.innerText = text;
     
-    // Assign unique ID for loading indicator
-    if (text === '...') {
-        msgDiv.id = 'loading-indicator';
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    
+    if (isTyping) {
+        msgDiv.id = 'typing-indicator';
+        msgDiv.innerText = text;
+    } else {
+        msgDiv.innerHTML = `<span>${text}</span><small class="timestamp">${time}</small>`;
     }
     
     chatWindow.appendChild(msgDiv);
-    chatWindow.scrollTop = chatWindow.scrollHeight; // Auto scroll
+    chatWindow.scrollTop = chatWindow.scrollHeight;
     return msgDiv.id;
 }

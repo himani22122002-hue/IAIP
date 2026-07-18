@@ -1,11 +1,18 @@
 # AI Chatbot for Intern Alpha
 
-A simple AI Chatbot project built with Flask and ChatterBot.
+An improved AI Chatbot project built with Flask and ChatterBot.
+
+## Features
+- **NLP Preprocessing:** Uses spaCy and NLTK for better response quality (lemmatization, stop word removal, tokenization).
+- **Modern UI:** Responsive design, real-time timestamps, typing indicators, auto-scrolling, and improved interaction.
+- **Robustness:** Added comprehensive logging and exception handling.
 
 ## Technologies Used
 - Python 3.10
 - Flask
 - ChatterBot (1.2.14)
+- spaCy
+- NLTK
 - SQLite
 - HTML5, CSS3, JavaScript (Fetch API)
 

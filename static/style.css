@@ -37,10 +37,19 @@ body {
 }
 
 .message {
-    padding: 10px 15px;
-    border-radius: 20px;
-    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 15px;
+    max-width: 85%;
     word-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+}
+
+.timestamp {
+    font-size: 0.7em;
+    margin-top: 4px;
+    opacity: 0.7;
+    align-self: flex-end;
 }
 
 .user-message {
@@ -77,4 +86,9 @@ body {
     border: none;
     border-radius: 20px;
     cursor: pointer;
+}
+
+#send-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
 }
