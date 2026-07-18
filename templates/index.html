@@ -3,21 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaBot</title>
+    <title>NovaBot | AI Assistant</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <h2>NovaBot</h2>
-        </div>
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>NovaBot</h1>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" title="Toggle theme"><i class="fas fa-moon"></i></button>
+                <button id="clear-chat" title="Clear chat"><i class="fas fa-trash"></i></button>
+            </div>
+        </header>
+
         <div id="chat-window" class="chat-window">
-            <!-- Messages will appear here -->
+            <div class="message bot-message">
+                <span>Hello! I am NovaBot. How can I assist you today?</span>
+            </div>
         </div>
+
+        <div class="suggestions-container">
+            <button class="chip" onclick="sendSuggestion('What is Python')">What is Python</button>
+            <button class="chip" onclick="sendSuggestion('Tell me about AI')">Tell me about AI</button>
+            <button class="chip" onclick="sendSuggestion('Capital of India')">Capital of India</button>
+            <button class="chip" onclick="sendSuggestion('Who are you')">Who are you</button>
+        </div>
+
         <div class="chat-input-area">
             <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
-            <button id="send-btn">Send</button>
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
         </div>
+
+        <footer class="chat-footer">
+            Built with Flask, ChatterBot, spaCy and NLTK
+        </footer>
     </div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
