@@ -1,6 +1,18 @@
+# Virtual Environment
 venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+
+# SQLite database
 db.sqlite3
+db.sqlite3-shm
+db.sqlite3-wal
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
 *.log
-.DS_Store
